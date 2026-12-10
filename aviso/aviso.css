@@ -1,0 +1,27 @@
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-700-normal.woff);font-weight:700}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-italic.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff);font-weight:600}
+:root{--sage:#9AC19D;--line:#4F7754;--thin:#6C7C6F;--white:#FAF8F2;--muted:#CFCBC1;--bg:#121212}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg)}
+.page{position:relative;width:1080px;overflow:hidden;background:var(--bg);color:var(--white)}
+/* brand photo (1170x1120) scaled to 1080 wide; only the KA. logo part is shown */
+.photo{position:absolute;left:0;top:0;width:1080px;background:url(base.jpg) no-repeat;background-size:1080px 1034px}
+.fade{position:absolute;left:0;top:0;width:1080px}
+.rule-thick{position:absolute;top:0;bottom:0;left:69px;width:11px;background:var(--line)}
+.rule-thin{position:absolute;top:0;bottom:0;left:91px;width:3px;background:var(--thin)}
+.content{position:absolute;left:140px;right:90px}
+.eyebrow{font-family:Montserrat;font-weight:600;letter-spacing:.22em;color:var(--sage);text-transform:uppercase}
+h1{font-family:Playfair;font-weight:700;line-height:1}
+.it{font-family:Playfair;font-style:italic;color:var(--sage);line-height:1.1}
+.checker{background:conic-gradient(var(--sage) 0 25%,transparent 0 50%,var(--sage) 0 75%,transparent 0) 0 0/18px 18px;opacity:.9}
+.body{font-family:Montserrat;color:var(--muted);line-height:1.6}
+.body b{color:var(--white);font-weight:600}
+.thanks{font-family:Playfair;font-style:italic;color:var(--white)}
+.footer{position:absolute;left:140px;right:90px;display:flex;justify-content:space-between;align-items:flex-end}
+.k{font-family:Montserrat;font-weight:600;letter-spacing:.16em;color:var(--sage);text-transform:uppercase}
+.place{font-family:Playfair;font-weight:700}
+.addr{font-family:Montserrat;color:var(--muted)}
+.tel{font-family:Montserrat;font-weight:600;text-align:right}
