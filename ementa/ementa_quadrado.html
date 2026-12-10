@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>KA. Restaurante — Ementa (quadrado 1:1)</title>
+<style>
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-700-normal.woff);font-weight:700}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-italic.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff);font-weight:600}
+:root{--sage:#9AC19D;--white:#FAF8F2;--muted:#CFCBC1;--bg:#121212}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;background:var(--bg)}
+.page{position:relative;width:1080px;height:1080px;overflow:hidden;background:var(--bg);color:var(--white)}
+/* left: the brand image (1170x1120) scaled to 1080 high, showing logo, slogan and address */
+.photo{position:absolute;left:0;top:0;width:560px;height:1080px;background:url(base.jpg) 0 0/1128px 1080px no-repeat}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(18,18,18,0) 88%,#121212 100%),linear-gradient(to bottom,rgba(18,18,18,0) 740px,rgba(18,18,18,.92) 830px,#121212 880px)}
+.rule-thick{position:absolute;top:0;bottom:0;left:72px;width:12px;background:#4F7754}
+.rule-thin{position:absolute;top:0;bottom:0;left:95px;width:3px;background:#6C7C6F}
+.addrbox{position:absolute;left:146px;bottom:62px}
+.place{font-family:Playfair;font-weight:700;font-size:22px;margin-top:10px}
+.addr{font-family:Montserrat;font-size:17px;line-height:1.5;color:var(--muted);margin-top:6px}
+.panel{position:absolute;left:580px;right:64px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-family:Montserrat;font-weight:600;font-size:16px;letter-spacing:.2em;color:var(--sage);text-transform:uppercase}
+h1{font-family:Playfair;font-weight:700;font-size:62px;line-height:1.02;margin-top:12px}
+.sub{font-family:Montserrat;font-size:16px;color:var(--muted);margin-top:14px}
+.divider{width:90px;height:2px;background:var(--sage);margin:26px 0 4px}
+.item{padding:17px 0;border-bottom:1px solid rgba(154,193,157,.22)}
+.item:last-of-type{border-bottom:0}
+.item .label{font-family:Montserrat;font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--sage);text-transform:uppercase}
+.item .name{font-family:Playfair;font-size:30px;line-height:1.15;margin-top:6px}
+.item .desc{font-family:Playfair;font-style:italic;font-size:21px;color:var(--muted)}
+.price{display:flex;align-items:center;gap:22px;margin-top:26px}
+.price .val{white-space:nowrap;font-family:Playfair;font-weight:700;font-size:72px;line-height:1}
+.price .val span{color:var(--sage)}
+.price .txt{border-left:2px solid var(--sage);padding-left:20px;font-family:Montserrat;font-size:14px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.price .txt b{font-weight:600;color:var(--white)}
+.res{margin-top:34px;display:flex;align-items:baseline;gap:16px}
+.k{font-family:Montserrat;font-weight:600;font-size:14px;letter-spacing:.16em;color:var(--sage);text-transform:uppercase}
+.tel{font-family:Montserrat;font-weight:600;font-size:26px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="photo"></div>
+  <div class="rule-thick"></div><div class="rule-thin"></div>
+  <div class="addrbox"><div class="k">Onde estamos</div><div class="place">Kartódromo de Almeirim</div><div class="addr">Estrada Municipal 578, Nº 43<br>2080 Almeirim</div></div>
+  <div class="panel">
+    <div class="eyebrow">10 e 11 de Dezembro 2026</div>
+    <h1>Menu<br>Executivo</h1>
+    <div class="sub">Entrada · prato · sobremesa · bebida · café</div>
+    <div class="divider"></div>
+    <div class="item"><div class="label">Entrada</div><div class="name">Gyoza de Novilho e Couve</div></div>
+    <div class="item"><div class="label">Prato de Peixe</div><div class="name">Robalo</div><div class="desc">com risotto de grelos</div></div>
+    <div class="item"><div class="label">Prato de Carne</div><div class="name">Ramen de Vaca e Miso</div></div>
+    <div class="item"><div class="label">Sobremesa</div><div class="name">Torta de Laranja</div></div>
+    <div class="price">
+      <div class="val">15<span> €</span></div>
+      <div class="txt"><b>Por pessoa</b><br>Válido apenas em dezembro</div>
+    </div>
+    <div class="res"><span class="k">Reservas</span><span class="tel">961 745 381</span></div>
+  </div>
+</div>
+</body>
+</html>
