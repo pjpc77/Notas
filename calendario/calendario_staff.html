@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>KA. Restaurante — Calendário da equipa</title>
+<style>
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-700-normal.woff);font-weight:700}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-italic.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff);font-weight:600}
+@page{size:A4 portrait;margin:0}
+:root{--ink:#1B1B19;--green:#4F8A57;--green-l:#9AC19D;--red:#B3202C;--cream:#FFFAF0;--muted:#77736A;--line:#E4DED0}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:210mm;height:297mm;background:var(--cream)}
+.page{position:relative;width:210mm;height:297mm;padding:16mm 14mm 12mm 24mm;color:var(--ink);display:flex;flex-direction:column}
+.rule-thick{position:absolute;top:0;bottom:0;left:9mm;width:2.6mm;background:var(--green)}
+.rule-thin{position:absolute;top:0;bottom:0;left:13mm;width:.7mm;background:var(--green-l)}
+
+.logo{display:flex;align-items:flex-end;justify-content:space-between}
+.logo .ka{font-family:Playfair;font-weight:700;font-size:14mm;line-height:.9}
+.logo .ka i{display:inline-block;width:2.8mm;height:2.8mm;border-radius:50%;background:var(--green-l);margin-left:.5mm}
+.logo .r{font-family:Montserrat;font-size:2.7mm;letter-spacing:1.5mm;color:var(--green);margin-top:1.6mm}
+.logo .badge{font-family:Montserrat;font-weight:600;font-size:2.6mm;letter-spacing:.8mm;text-transform:uppercase;color:var(--green);border:.35mm solid var(--green-l);border-radius:10mm;padding:1.8mm 4mm}
+h1{font-family:Playfair;font-weight:700;font-size:15mm;line-height:1;margin-top:12mm}
+.range{font-family:Playfair;font-style:italic;font-size:5.4mm;color:var(--muted);margin-top:2.5mm}
+
+.legend{display:flex;gap:4mm;margin-top:9mm}
+.legend .it{flex:1;display:flex;align-items:center;gap:3.4mm;padding:3.4mm 4mm;border-radius:2.4mm;background:#fff;border:.3mm solid var(--line)}
+.legend .sw{width:9mm;height:9mm;border-radius:1.8mm;flex:none}
+.legend .t{font-family:Montserrat;font-weight:600;font-size:3.4mm;letter-spacing:.3mm}
+.legend .c{font-family:Montserrat;font-size:2.8mm;color:var(--muted);margin-top:.6mm}
+
+.weeks{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:4mm}
+.wk-h{display:flex;align-items:baseline;gap:3mm;margin-bottom:3mm}
+.wk-h .n{font-family:Montserrat;font-weight:600;font-size:3mm;letter-spacing:.8mm;text-transform:uppercase;color:var(--green)}
+.wk-h .d{font-family:Playfair;font-style:italic;font-size:4.2mm;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(7,1fr);gap:2.2mm}
+.tile{height:34mm;border-radius:2.6mm;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:3.2mm;position:relative}
+.tile.red{background:var(--red)}
+.tile.green{background:var(--green)}
+.tile .dow{font-family:Montserrat;font-weight:600;font-size:2.5mm;letter-spacing:.5mm;text-transform:uppercase;opacity:.85}
+.tile .num{font-family:Playfair;font-weight:700;font-size:13mm;line-height:1;margin-top:1.8mm}
+.tile .mon{font-family:Montserrat;font-size:2.4mm;letter-spacing:.5mm;text-transform:uppercase;opacity:.85;margin-top:.8mm}
+.tile .tag{position:absolute;bottom:2.4mm;left:1.4mm;right:1.4mm;text-align:center;font-family:Playfair;font-style:italic;font-size:2.7mm;line-height:1.1;white-space:nowrap;left:.6mm;right:.6mm}
+
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:6mm;padding-top:4mm;border-top:.3mm solid var(--line);font-family:Montserrat;font-size:2.6mm;color:var(--muted)}
+footer b{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="rule-thick"></div><div class="rule-thin"></div>
+  <div class="logo">
+    <div><div class="ka">KA<i></i></div><div class="r">RESTAURANTE</div></div>
+    <div class="badge">Informação à equipa</div>
+  </div>
+  <h1>Calendário</h1>
+  <div class="range" id="range"></div>
+  <div class="legend" id="legend"></div>
+  <div class="weeks" id="weeks"></div>
+  <footer>
+    <div>Atualizado a 14 de dezembro de 2026</div>
+    <div><b>KA. Restaurante</b> · Kartódromo de Almeirim</div>
+  </footer>
+</div>
+<script>
+// ---- Editar aqui ----
+const START = new Date(2026, 11, 14);  // segunda-feira, 14 dez 2026
+const WEEKS = 3;
+// Significado das cores (mudar o texto aqui)
+const LABEL_RED = 'Dias a vermelho';
+const LABEL_GREEN = 'Dias a verde';
+const RED_DAYS = ['2026-12-14','2026-12-15','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25',
+                  '2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01'];
+const TAGS = {'2026-12-24':'Consoada','2026-12-25':'Natal','2026-12-31':'Passagem de ano','2027-01-01':'Ano Novo'};
+// ---------------------
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MES_L = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DOW = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+let nRed=0, nGreen=0, html='';
+for (let w=0; w<WEEKS; w++){
+  const a=add(START,w*7), b=add(a,6);
+  const span = a.getMonth()===b.getMonth() ? `${a.getDate()} a ${b.getDate()} de ${MES_L[a.getMonth()]}` : `${a.getDate()} de ${MES_L[a.getMonth()]} a ${b.getDate()} de ${MES_L[b.getMonth()]}`;
+  html += `<section><div class="wk-h"><span class="n">Semana ${w+1}</span><span class="d">${span}</span></div><div class="row">`;
+  for (let i=0;i<7;i++){
+    const d=add(a,i), k=iso(d), red=RED_DAYS.includes(k);
+    red ? nRed++ : nGreen++;
+    html += `<div class="tile ${red?'red':'green'}"><div class="dow">${DOW[i]}</div><div class="num">${d.getDate()}</div><div class="mon">${MES[d.getMonth()]}</div>${TAGS[k]?`<div class="tag">${TAGS[k]}</div>`:''}</div>`;
+  }
+  html += `</div></section>`;
+}
+document.getElementById('weeks').innerHTML = html;
+document.getElementById('legend').innerHTML =
+  `<div class="it"><div class="sw" style="background:var(--red)"></div><div><div class="t">${LABEL_RED}</div><div class="c">${nRed} dias</div></div></div>`+
+  `<div class="it"><div class="sw" style="background:var(--green)"></div><div><div class="t">${LABEL_GREEN}</div><div class="c">${nGreen} dias</div></div></div>`;
+const end=add(START,WEEKS*7-1);
+document.getElementById('range').textContent = `${START.getDate()} de ${MES_L[START.getMonth()]} a ${end.getDate()} de ${MES_L[end.getMonth()]} ${end.getFullYear()}`;
+</script>
+</body>
+</html>
