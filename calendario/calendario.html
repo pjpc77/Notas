@@ -47,6 +47,8 @@ header{display:flex;justify-content:space-between;align-items:flex-end;padding-b
 .day.red-day{background-color:#FBE6E4;box-shadow:inset 0 0 0 .6mm var(--red)}
 .day.red-day .num{color:var(--red)}
 .day.red-day .mon{color:var(--red)}
+.day.green-day{background-color:#E9F2E7;box-shadow:inset 0 0 0 .6mm var(--sage)}
+.day.green-day .num,.day.green-day .mon{color:var(--sage)}
 .day.today{box-shadow:inset 0 0 0 .7mm var(--sage)}
 .day .ev{font-family:Playfair;font-style:italic;font-size:3.3mm;color:var(--ink);margin-top:2.4mm;line-height:1.3}
 
@@ -70,10 +72,10 @@ footer .sw{display:inline-block;width:2.6mm;height:2.6mm;border-radius:.6mm;vert
   <div class="grid" id="grid"></div>
   <footer>
     <div class="leg">
-      <span><span class="sw" style="background:#FBE6E4;border:.4mm solid #B01422"></span>Dias assinalados</span>
+      <span><span class="sw" style="background:#FBE6E4;border:.4mm solid #B01422"></span>Dias a vermelho</span>
+      <span><span class="sw" style="background:#E9F2E7;border:.4mm solid #5E8F63"></span>Dias a verde</span>
       <span><span class="sw" style="background:#B01422"></span>Feriado</span>
       <span><span class="sw" style="background:#5E8F63"></span>Data especial</span>
-      <span><span class="sw" style="background:#FBF5E8;border:.3mm solid #E4DED0"></span>Fim de semana</span>
     </div>
     <div>Kartódromo de Almeirim · Estrada Municipal 578, Nº 43 · 2080 Almeirim · <b>961 745 381</b></div>
   </footer>
@@ -110,7 +112,7 @@ for (let w=0; w<WEEKS; w++){
   el('wk', `<div class="n">Semana ${w+1}</div><div class="d">${span}</div>`);
   for (let i=0;i<7;i++){
     const d=add(a,i), k=iso(d);
-    const c=el('day'+(i>4?' we':'')+(k===TODAY?' today':'')+(RED_DAYS.includes(k)?' red-day':''),
+    const c=el('day'+(i>4?' we':'')+(k===TODAY?' today':'')+(RED_DAYS.includes(k)?' red-day':' green-day'),
       `<div class="top"><span class="num">${d.getDate()}</span><span class="mon">${MESES[d.getMonth()]}</span></div>`);
     if (TAGS[k]) c.insertAdjacentHTML('beforeend', `<div class="tag ${TAGS[k][1]}">${TAGS[k][0]}</div>`);
     if (EVENTS[k]) c.insertAdjacentHTML('beforeend', `<div class="ev">${EVENTS[k]}</div>`);
