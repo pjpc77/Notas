@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>KA. Restaurante — Calendário 3 semanas</title>
+<style>
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-700-normal.woff);font-weight:700}
+@font-face{font-family:Playfair;src:url(fonts/playfair-display-latin-400-italic.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff);font-weight:600}
+@page{size:A4 landscape;margin:0}
+:root{--ink:#1B1B19;--sage:#5E8F63;--sage-l:#9AC19D;--sage-bg:#EEF4EC;--cream:#FFFAF0;--line:#E4DED0;--muted:#77736A;--red:#B01422}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:297mm;height:210mm;background:var(--cream)}
+.page{position:relative;width:297mm;height:210mm;padding:11mm 13mm 9mm 22mm;color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.rule-thick{position:absolute;top:0;bottom:0;left:8mm;width:2.6mm;background:var(--sage)}
+.rule-thin{position:absolute;top:0;bottom:0;left:12mm;width:.7mm;background:var(--sage-l)}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:.4mm solid var(--ink)}
+.logo .ka{font-family:Playfair;font-weight:700;font-size:15mm;line-height:.9;letter-spacing:-.2mm}
+.logo .ka i{display:inline-block;width:3mm;height:3mm;border-radius:50%;background:var(--sage-l);margin-left:.6mm}
+.logo .r{font-family:Montserrat;font-size:2.9mm;letter-spacing:1.6mm;color:var(--sage);margin-top:1.6mm}
+.title{text-align:right}
+.title .eyebrow{font-family:Montserrat;font-weight:600;font-size:2.7mm;letter-spacing:.9mm;color:var(--sage);text-transform:uppercase}
+.title h1{font-family:Playfair;font-weight:700;font-size:11mm;line-height:1;margin-top:1.5mm}
+.title .range{font-family:Playfair;font-style:italic;font-size:4.6mm;color:var(--muted);margin-top:1.2mm}
+
+.grid{flex:1;display:grid;grid-template-columns:20mm repeat(7,1fr);grid-template-rows:9mm repeat(3,1fr);margin-top:4mm;border-left:.3mm solid var(--line);border-top:.3mm solid var(--line)}
+.grid>div{border-right:.3mm solid var(--line);border-bottom:.3mm solid var(--line)}
+.dow{display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:600;font-size:2.7mm;letter-spacing:.6mm;text-transform:uppercase;color:var(--ink);background:var(--sage-bg)}
+.dow.we{color:var(--sage)}
+.corner{background:var(--sage-bg)}
+.wk{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--sage-bg);padding:2mm}
+.wk .n{white-space:nowrap;font-family:Montserrat;font-weight:600;font-size:2.3mm;letter-spacing:.35mm;color:var(--sage);text-transform:uppercase}
+.wk .d{font-family:Playfair;font-style:italic;font-size:3.4mm;color:var(--muted);margin-top:1.4mm;line-height:1.25}
+.day{position:relative;padding:2.2mm 2.4mm;display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 6.4mm,var(--line) 6.4mm,var(--line) 6.7mm);
+  background-position:0 11.5mm;background-repeat:no-repeat;background-size:100% calc(100% - 13mm);background-origin:content-box}
+.day.we{background-color:#FBF5E8}
+.day .top{display:flex;align-items:baseline;gap:1.4mm}
+.day .num{font-family:Playfair;font-weight:700;font-size:7.4mm;line-height:1}
+.day .mon{font-family:Montserrat;font-size:2.3mm;letter-spacing:.4mm;color:var(--muted);text-transform:uppercase}
+.day .tag{align-self:flex-start;margin-top:1.6mm;white-space:nowrap;font-family:Montserrat;font-weight:600;font-size:2mm;letter-spacing:.25mm;text-transform:uppercase;padding:.8mm 1.6mm;border-radius:1mm;background:var(--sage);color:#fff;line-height:1.25}
+.day .tag.red{background:var(--red)}
+.day .tag.soft{background:transparent;color:var(--sage);border:.3mm solid var(--sage-l)}
+.day.today{box-shadow:inset 0 0 0 .7mm var(--sage)}
+.day .ev{font-family:Playfair;font-style:italic;font-size:3.3mm;color:var(--ink);margin-top:2.4mm;line-height:1.3}
+
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:3.5mm;font-family:Montserrat;font-size:2.6mm;color:var(--muted)}
+footer b{font-weight:600;color:var(--ink)}
+footer .leg{display:flex;gap:5mm;align-items:center}
+footer .sw{display:inline-block;width:2.6mm;height:2.6mm;border-radius:.6mm;vertical-align:-.4mm;margin-right:1.2mm}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="rule-thick"></div><div class="rule-thin"></div>
+  <header>
+    <div class="logo"><div class="ka">KA<i></i></div><div class="r">RESTAURANTE</div></div>
+    <div class="title">
+      <div class="eyebrow">Planeamento · Próximas 3 semanas</div>
+      <h1>Calendário</h1>
+      <div class="range" id="range"></div>
+    </div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer>
+    <div class="leg">
+      <span><span class="sw" style="background:#B01422"></span>Feriado</span>
+      <span><span class="sw" style="background:#5E8F63"></span>Data especial</span>
+      <span><span class="sw" style="background:#FBF5E8;border:.3mm solid #E4DED0"></span>Fim de semana</span>
+    </div>
+    <div>Kartódromo de Almeirim · Estrada Municipal 578, Nº 43 · 2080 Almeirim · <b>961 745 381</b></div>
+  </footer>
+</div>
+<script>
+// ---- Editar aqui ----
+const START = new Date(2026, 11, 14);   // segunda-feira, 14 dez 2026
+const WEEKS = 3;
+const TODAY = '2026-12-14';             // dia destacado ('' para nenhum)
+// Datas marcadas: tipo 'red' = feriado, 'sage' = data especial, 'soft' = nota
+const TAGS = {
+  '2026-12-24': ['Consoada', 'sage'],
+  '2026-12-25': ['Natal', 'red'],
+  '2026-12-31': ['Passagem de ano', 'sage'],
+  '2027-01-01': ['Ano Novo', 'red'],
+};
+// Eventos escritos no dia (opcional), ex.: '2026-12-19': 'Evento privado na pista'
+const EVENTS = {};
+// ---------------------
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_L = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const g = document.getElementById('grid');
+const el = (cls, html='') => { const e=document.createElement('div'); e.className=cls; e.innerHTML=html; g.appendChild(e); return e; };
+el('corner');
+DIAS.forEach((n,i)=>el('dow'+(i>4?' we':''), n));
+for (let w=0; w<WEEKS; w++){
+  const a=add(START,w*7), b=add(a,6);
+  const span = a.getMonth()===b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MESES[a.getMonth()]}` : `${a.getDate()} ${MESES[a.getMonth()]} –<br>${b.getDate()} ${MESES[b.getMonth()]}`;
+  el('wk', `<div class="n">Semana ${w+1}</div><div class="d">${span}</div>`);
+  for (let i=0;i<7;i++){
+    const d=add(a,i), k=iso(d);
+    const c=el('day'+(i>4?' we':'')+(k===TODAY?' today':''),
+      `<div class="top"><span class="num">${d.getDate()}</span><span class="mon">${MESES[d.getMonth()]}</span></div>`);
+    if (TAGS[k]) c.insertAdjacentHTML('beforeend', `<div class="tag ${TAGS[k][1]}">${TAGS[k][0]}</div>`);
+    if (EVENTS[k]) c.insertAdjacentHTML('beforeend', `<div class="ev">${EVENTS[k]}</div>`);
+  }
+}
+const end=add(START,WEEKS*7-1);
+document.getElementById('range').textContent = `${START.getDate()} de ${MESES_L[START.getMonth()]} ${START.getFullYear()} — ${end.getDate()} de ${MESES_L[end.getMonth()]} ${end.getFullYear()}`;
+</script>
+</body>
+</html>
